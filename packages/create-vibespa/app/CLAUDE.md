@@ -30,9 +30,9 @@ files. Definitions are inert: importing one must not start work. JSX, CSS and
 browser elements stay in `ui/`. `eslint.config.js` enforces these boundaries
 with `@vibespa/eslint-plugin`.
 
-## Mandatory UI rule: Haku design system
+## Mandatory UI rule: Design System
 
-All VibeSPA UI MUST use components from the Haku design-system repository,
+All VibeSPA UI MUST use components from the Design System repository,
 [`AleksY1991/design_system`](https://github.com/AleksY1991/design_system), through
 its public `@ui-kit/core` exports. This mandatory rule applies to the application,
 debug tooling, the System inspector, generated UI and all future UI, and binds
@@ -43,7 +43,7 @@ icons, theme and typography tokens. Construct live observables with
 Do not recreate native buttons, fields, selects, links or disclosures, copy SVG
 icons, redefine the shared theme, or target control implementation selectors.
 Do not use another component library directly. If a required component or variant
-is missing, add it to the Haku design-system repo and consume its public export;
+is missing, add it to the Design System repo and consume its public export;
 do not implement an application-only replacement.
 Local CSS owns only application layout, graph placement and semantic text roles.
 UI lint enforces these boundaries. The owned UI runtime prepares the shared

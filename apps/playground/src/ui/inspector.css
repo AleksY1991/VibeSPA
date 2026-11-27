@@ -1,4 +1,4 @@
-/* Page placement and diagnostic graph geometry only. Shared Haku controls own
+/* Page placement and diagnostic graph geometry only. Shared Design System controls own
    surfaces, control paint, sizes, typography, focus and interaction behavior. */
 .system-inspector { max-width: 1232px; margin: 20px auto 36px; padding: clamp(20px, 3vw, 36px); scroll-margin-block-start: 12px; font-size: var(--ui-text-body); line-height: var(--ui-text-body-leading); }
 .system-inspector h2 { margin: 0; font-size: var(--ui-text-title); line-height: var(--ui-text-title-leading); font-weight: var(--ui-weight-emphasis); }

@@ -2,7 +2,7 @@
   "name": "vibespa",
   "version": "0.1.0",
   "private": true,
-  "description": "Good vibes. Clear boundaries. A micro-modular SPA framework extracted from Haku.",
+  "description": "Good vibes. Clear boundaries. A micro-modular SPA framework.",
   "type": "module",
   "license": "ISC",
   "packageManager": "pnpm@11.25.0",

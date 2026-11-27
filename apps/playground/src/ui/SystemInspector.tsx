@@ -78,7 +78,7 @@ function DefinitionFilter(props: { readonly snapshot: SystemSnapshot; readonly v
     onValueChange={props.onChange} /></div>;
 }
 
-/** Public diagnostics are rendered exclusively with the shared Haku controls. */
+/** Public diagnostics are rendered exclusively with the shared Design System controls. */
 export function SystemInspector(props: { readonly snapshot: Readable<SystemSnapshot>; readonly clearEvents: () => void; readonly interaction?: Readable<InteractionSnapshot> }) {
   const snapshot = consumeReadable(untrack(() => props.snapshot));
   const interactionSource = untrack(() => props.interaction);

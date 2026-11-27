@@ -24,8 +24,8 @@ try {
   // Shared controls are unavailable here; retain readable recovery text without
   // substituting a locally implemented button or starting application resources.
   target.setAttribute('role', 'alert');
-  target.textContent = 'Unable to load the Haku design system. Reload the page to try again.';
-  console.error('Unable to prepare the Haku design system', error);
+  target.textContent = 'Unable to load the Design System. Reload the page to try again.';
+  console.error('Unable to prepare the Design System', error);
   throw error;
 }
 

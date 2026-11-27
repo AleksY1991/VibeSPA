@@ -38,10 +38,10 @@ describe('shared UI preparation failure', () => {
 
     const target = document.getElementById('app')!;
     expect(target.getAttribute('role')).toBe('alert');
-    expect(target.textContent).toContain('Unable to load the Haku design system.');
+    expect(target.textContent).toContain('Unable to load the Design System.');
     expect(target.textContent).toContain('Reload the page to try again.');
     expect(target.querySelector('button')).toBeNull();
-    expect(logged).toHaveBeenCalledWith('Unable to prepare the Haku design system', startup.failure);
+    expect(logged).toHaveBeenCalledWith('Unable to prepare the Design System', startup.failure);
     expect(startup.prepare).toHaveBeenCalledOnce();
     for (const acquire of [startup.createSystem, startup.createApplication, startup.createInteraction,
       startup.createBackend, startup.startApplication, startup.startGeneration, startup.mount,

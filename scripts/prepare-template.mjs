@@ -14,18 +14,18 @@ const playground = join(root, 'apps', 'playground');
 const destination = join(packageRoot, 'template');
 const readJson = async path => JSON.parse(await readFile(path, 'utf8'));
 
-/** Copy the exact Haku design-system pin, rather than depending on a sibling checkout. */
+/** Copy the exact Design System pin, rather than depending on a sibling checkout. */
 export async function copyDesignSystemPackage({ root: checkout, destination: output }) {
   const manifest = await readJson(join(checkout, 'package.json'));
   const reference = manifest.devDependencies?.['@ui-kit/core'];
   const match = reference?.match(/^file:vendor\/(ui-kit-core-[\w.-]+-([a-f0-9]{64})\.tgz)$/);
-  if (!match) throw new Error('The Haku design system must be pinned to a SHA-256-named vendor archive.');
+  if (!match) throw new Error('The Design System must be pinned to a SHA-256-named vendor archive.');
   const [name, expectedHash] = match.slice(1);
   const source = join(checkout, 'vendor', name);
   await assertNoSymlink(source);
   const contents = await readFile(source);
   if (createHash('sha256').update(contents).digest('hex') !== expectedHash) {
-    throw new Error('The Haku design-system archive does not match its pinned SHA-256.');
+    throw new Error('The Design System archive does not match its pinned SHA-256.');
   }
   await mkdir(output, { recursive: true });
   await assertNoSymlink(output);

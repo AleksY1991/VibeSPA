@@ -40,10 +40,10 @@ test('application workspace settings require an overrides section', () => {
   assert.throws(() => applicationWorkspace('packages:\r\n  - packages/*\r\n', archives), /Expected an overrides section/);
 });
 
-test('templates copy the exact pinned Haku design-system bytes into their own vendor directory', async (t) => {
+test('templates copy the exact pinned Design System bytes into their own vendor directory', async (t) => {
   const root = await mkdtemp(join(tmpdir(), 'vibespa-design-system-'));
   t.after(() => rm(root, { recursive: true, force: true }));
-  const contents = Buffer.from('shared Haku package fixture');
+  const contents = Buffer.from('shared design-system package fixture');
   const digest = createHash('sha256').update(contents).digest('hex');
   const archive = `ui-kit-core-0.1.0-${digest}.tgz`;
   await mkdir(join(root, 'vendor'));

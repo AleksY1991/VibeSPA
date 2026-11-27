@@ -2,7 +2,7 @@
 
 **Good vibes. Clear boundaries.**
 
-VibeSPA is a micro-modular SPA framework extracted from Haku's architecture.
+VibeSPA is a micro-modular SPA framework.
 Its unit of composition is a small module: a policy, command owner, read model,
 storage adapter, interaction surface, or view. A product feature is one possible
 composition of those units.
@@ -22,9 +22,9 @@ a private Solid owner alongside its awaited resource scope. Its application
 modules expose reactive reads to other modules and views as tracked Solid
 accessors; the neutral `Readable` contract remains the core and adapter boundary.
 
-## Mandatory UI rule: Haku design system
+## Mandatory UI rule: Design System
 
-All VibeSPA UI MUST use components from the Haku design-system repository,
+All VibeSPA UI MUST use components from the Design System repository,
 [`AleksY1991/design_system`](https://github.com/AleksY1991/design_system), through
 its public `@ui-kit/core` exports. This requirement applies to every UI surface,
 including the playground, debug tooling, the System inspector, scaffolding,
@@ -34,7 +34,7 @@ contributors and agents.
 Use the shared controls, keyed `List`, Lucide icons, theme, typography and surface
 contracts. Do not copy implementations, create local replacement controls, use
 another component library directly, or override shared control internals. If a
-required component or variant is missing, add it to the Haku design-system repo
+required component or variant is missing, add it to the Design System repo
 and consume its public export here; do not implement a VibeSPA-only substitute.
 Application code may compose semantic content and own page placement and
 diagnostic graph geometry; text uses shared role tokens.
@@ -46,7 +46,7 @@ rule in generated applications' `CLAUDE.md` so generation cannot bypass it.
 
 ## Start
 
-Use Node 22.12 or newer and PNPM. The Solid adapter deliberately matches Haku's
+Use Node 22.12 or newer and PNPM. The Solid adapter deliberately pins the
 Solid 2.0.0-rc.14 APIs; it is an optional prerelease renderer dependency.
 
 ```sh
@@ -629,7 +629,7 @@ generation so old adapters and late responses cannot mutate their state.
 
 ### Solid over a replicated native collection
 
-This is Haku's chain: Solid owner ← collection adapter ← native RxDB collection ←
+This is the replicated chain: Solid owner ← collection adapter ← native RxDB collection ←
 stock `replicateSupabase`. The application owns an open RxDB database whose
 collection has flat rows with primary key `id`, exactly the domain fields.
 `createRxCollectionDomainAdapter({ collection, onAdopted, onIncomingError })`
@@ -740,13 +740,13 @@ per binding until its returned release runs in `finally`. Nested batches share
 the database's publication lifetime; `waitForRxBatches(database)` observes that
 lifetime. This coordinates UI publication; persistence still requires explicit
 collection batches. Both the factory and command gate must use the shared batch
-module, whose state is keyed by database identity. Haku and CSM consume these
+module, whose state is keyed by database identity. Consumer applications use these
 same subpaths through re-export facades; application schemas, command policy,
 account lifetimes, and replication configuration stay in their compositions.
 
 Build package declarations with `pnpm build:packages` after changing a public API.
 `pnpm export:adapters` produces content-addressed adapter archives in
-`artifacts/adapters`, each bundling its neutral workspace contracts. Haku and CSM
+`artifacts/adapters`, each bundling its neutral workspace contracts. Consumer applications
 install these archives from their own `vendor` directory; production installs
 need no sibling framework checkout. Refreshing those external consumers is a
 separate, explicitly authorized application task. Consumers must deduplicate
@@ -844,8 +844,8 @@ Existing RxDB applications can use `createRxDbSyncController` from
 replacement, cancels stale opens, and exposes lifecycle snapshots. Session
 identity is the account and optional authentication generation; workspace filters
 do not restart it. An optional `mapScope` adapts normalized scope metadata for
-legacy consumers. Haku uses it for its account-as-workspace compatibility field;
-CSM uses the default. Both import the same controller implementation and supply
+legacy consumers, for example an account-as-workspace compatibility field;
+others use the default. All import the same controller implementation and supply
 their own schema, migration, replication and session-opening configuration.
 
 ## Legacy RxDB-owned persistence and replication

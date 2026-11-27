@@ -57,7 +57,7 @@ async function checkContents(app, label) {
     assert.equal(files.filter(file => file.startsWith(`vendor/vibespa-${name}-0`)).length, 1, `${label}: one ${name} archive`);
   }
   const manifest = JSON.parse(await readFile(join(app, 'package.json'), 'utf8'));
-  assert.match(manifest.dependencies['@ui-kit/core'], /^file:\.\/vendor\/ui-kit-core-[\w.-]+\.tgz$/, `${label}: pinned Haku design system`);
+  assert.match(manifest.dependencies['@ui-kit/core'], /^file:\.\/vendor\/ui-kit-core-[\w.-]+\.tgz$/, `${label}: pinned Design System`);
   assert.equal(files.filter(file => /^vendor\/ui-kit-core-[\w.-]+\.tgz$/.test(file)).length, 1, `${label}: one design-system archive`);
   for (const [name, specifier] of Object.entries({ ...manifest.dependencies, ...manifest.devDependencies })) {
     if (name.startsWith('@vibespa/')) assert.match(specifier, /^file:\.\/vendor\/vibespa-[\w.-]+\.tgz$/, `${label}: ${name}`);
