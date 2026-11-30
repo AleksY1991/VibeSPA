@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "repository": "https://github.com/AleksY1991/design_system.git",
   "directory": "packages/design-system",
-  "archive": "ui-kit-core-0.1.0-2e6a86911a46fbcbdae4af20b5cce649ed7fb0ba866251bd0e69839a8108cd06.tgz",
-  "sha256": "2e6a86911a46fbcbdae4af20b5cce649ed7fb0ba866251bd0e69839a8108cd06",
+  "archive": "ui-kit-core-0.1.0-1313f688f47ef87832bf407680ae67b0a7f83e2932432cb9e97aef18cd75e7b7.tgz",
+  "sha256": "1313f688f47ef87832bf407680ae67b0a7f83e2932432cb9e97aef18cd75e7b7",
   "sourceRevision": "7c19670cfd26e8190d9d0d511f2f612a86193298",
   "sourceWorkingTree": "Includes existing uncommitted shared-repository changes at packaging time.",
-  "source": "Packed directly from the current shared design-system package with pnpm pack. Application templates copy this archive unchanged."
+  "source": "Packed from the shared design-system package with pnpm pack, then repacked with legacy product-specific lint selectors, aliases and comments removed (the same edits as design_system c5dd6aa). Application templates copy this archive unchanged."
 }

@@ -32,8 +32,8 @@ importers:
         specifier: 26.1.2
         version: 26.1.2
       '@ui-kit/core':
-        specifier: file:vendor/ui-kit-core-0.1.0-2e6a86911a46fbcbdae4af20b5cce649ed7fb0ba866251bd0e69839a8108cd06.tgz
-        version: file:vendor/ui-kit-core-0.1.0-2e6a86911a46fbcbdae4af20b5cce649ed7fb0ba866251bd0e69839a8108cd06.tgz(@floating-ui/utils@0.2.12)(@solidjs/web@2.0.0-rc.14(solid-js@2.0.0-rc.14))(@types/node@26.1.2)(solid-js@2.0.0-rc.14)
+        specifier: file:vendor/ui-kit-core-0.1.0-1313f688f47ef87832bf407680ae67b0a7f83e2932432cb9e97aef18cd75e7b7.tgz
+        version: file:vendor/ui-kit-core-0.1.0-1313f688f47ef87832bf407680ae67b0a7f83e2932432cb9e97aef18cd75e7b7.tgz(@floating-ui/utils@0.2.12)(@solidjs/web@2.0.0-rc.14(solid-js@2.0.0-rc.14))(@types/node@26.1.2)(solid-js@2.0.0-rc.14)
       '@vibespa/contracts':
         specifier: workspace:*
         version: link:packages/contracts
@@ -86,8 +86,8 @@ importers:
         specifier: 2.110.9
         version: 2.110.9
       '@ui-kit/core':
-        specifier: file:../../vendor/ui-kit-core-0.1.0-2e6a86911a46fbcbdae4af20b5cce649ed7fb0ba866251bd0e69839a8108cd06.tgz
-        version: file:vendor/ui-kit-core-0.1.0-2e6a86911a46fbcbdae4af20b5cce649ed7fb0ba866251bd0e69839a8108cd06.tgz(@floating-ui/utils@0.2.12)(@solidjs/web@2.0.0-rc.14(solid-js@2.0.0-rc.14))(@types/node@26.1.2)(solid-js@2.0.0-rc.14)
+        specifier: file:../../vendor/ui-kit-core-0.1.0-1313f688f47ef87832bf407680ae67b0a7f83e2932432cb9e97aef18cd75e7b7.tgz
+        version: file:vendor/ui-kit-core-0.1.0-1313f688f47ef87832bf407680ae67b0a7f83e2932432cb9e97aef18cd75e7b7.tgz(@floating-ui/utils@0.2.12)(@solidjs/web@2.0.0-rc.14(solid-js@2.0.0-rc.14))(@types/node@26.1.2)(solid-js@2.0.0-rc.14)
       '@vibespa/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
@@ -845,8 +845,8 @@ packages:
     resolution: {integrity: sha512-8C71BQkGjiMmXtop7pHVJu1l2NNShFdkCyD6a2ezzs5vU/L3LRtb69EtcteFwz0mYMPzIgOw0n6OV4VBUWZd7A==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
-  '@ui-kit/core@file:vendor/ui-kit-core-0.1.0-2e6a86911a46fbcbdae4af20b5cce649ed7fb0ba866251bd0e69839a8108cd06.tgz':
-    resolution: {integrity: sha512-wkRW9L0tH3uQrDEXxEvM2YRV/xPYbmuxQ1Hv8yFaPEJ/am2e7Vfz91cAw+3yDVSr6+WsIIhbW0D52hOjUAZRiw==, tarball: file:vendor/ui-kit-core-0.1.0-2e6a86911a46fbcbdae4af20b5cce649ed7fb0ba866251bd0e69839a8108cd06.tgz}
+  '@ui-kit/core@file:vendor/ui-kit-core-0.1.0-1313f688f47ef87832bf407680ae67b0a7f83e2932432cb9e97aef18cd75e7b7.tgz':
+    resolution: {integrity: sha512-GBUVzX8YtCXJIrrM+E2amSUtz64pvy/SqYIcITTt6bEScBjPEAgcz++3x1zt7RFuPSHKmN/XMTzxvuQZ4F/VDg==, tarball: file:vendor/ui-kit-core-0.1.0-1313f688f47ef87832bf407680ae67b0a7f83e2932432cb9e97aef18cd75e7b7.tgz}
     version: 0.1.0
     engines: {node: '>=22.12.0'}
     peerDependencies:
@@ -2567,7 +2567,7 @@ snapshots:
       '@typescript-eslint/types': 8.65.0
       eslint-visitor-keys: 5.0.1
 
-  '@ui-kit/core@file:vendor/ui-kit-core-0.1.0-2e6a86911a46fbcbdae4af20b5cce649ed7fb0ba866251bd0e69839a8108cd06.tgz(@floating-ui/utils@0.2.12)(@solidjs/web@2.0.0-rc.14(solid-js@2.0.0-rc.14))(@types/node@26.1.2)(solid-js@2.0.0-rc.14)':
+  '@ui-kit/core@file:vendor/ui-kit-core-0.1.0-1313f688f47ef87832bf407680ae67b0a7f83e2932432cb9e97aef18cd75e7b7.tgz(@floating-ui/utils@0.2.12)(@solidjs/web@2.0.0-rc.14(solid-js@2.0.0-rc.14))(@types/node@26.1.2)(solid-js@2.0.0-rc.14)':
     dependencies:
       '@awesome.me/webawesome': 3.12.0(@floating-ui/utils@0.2.12)(@types/node@26.1.2)
       '@eslint/js': 10.0.1(eslint@10.8.0)
