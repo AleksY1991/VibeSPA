@@ -102,6 +102,11 @@ async function prepareTemplate() {
     await mkdir(join(staged, 'test-support'));
     await copyFile(join(root, 'test-support', 'solid-diagnostics.ts'), join(staged, 'test-support', 'solid-diagnostics.ts'));
     for (const name of ['AGENTS.md', 'LICENSE']) await copyFile(join(root, name), join(staged, name));
+    // The playground's frozen raw-UI counts travel with its code: a generated app starts locked at the same counts.
+    const frozen = JSON.parse(await readFile(join(root, 'eslint-suppressions.json'), 'utf8'));
+    const prefix = 'apps/playground/';
+    await writeFile(join(staged, 'eslint-suppressions.json'), `${JSON.stringify(Object.fromEntries(Object.entries(frozen)
+      .filter(([file]) => file.startsWith(prefix)).map(([file, rules]) => [file.slice(prefix.length), rules])), null, 2)}\n`);
     await writeFile(join(staged, 'package.json'), `${JSON.stringify(await applicationManifest(archives), null, 2)}\n`);
     await writeFile(join(staged, 'pnpm-workspace.yaml'),
       applicationWorkspace(await readFile(join(root, 'pnpm-workspace.yaml'), 'utf8'), archives));

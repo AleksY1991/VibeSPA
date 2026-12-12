@@ -1,0 +1,42 @@
+{
+  "apps/playground/src/ui/App.tsx": {
+    "vibespa/constructed-ui": {
+      "count": 55
+    }
+  },
+  "apps/playground/src/ui/InspectorGraphs.tsx": {
+    "vibespa/constructed-ui": {
+      "count": 88
+    }
+  },
+  "apps/playground/src/ui/IntentionList.tsx": {
+    "vibespa/constructed-ui": {
+      "count": 12
+    }
+  },
+  "apps/playground/src/ui/SignIn.tsx": {
+    "vibespa/constructed-ui": {
+      "count": 14
+    }
+  },
+  "apps/playground/src/ui/SystemInspector.tsx": {
+    "vibespa/constructed-ui": {
+      "count": 80
+    }
+  },
+  "apps/playground/src/ui/hotkeys/HotkeyPanel.tsx": {
+    "vibespa/constructed-ui": {
+      "count": 14
+    }
+  },
+  "apps/playground/src/ui/mount.tsx": {
+    "vibespa/constructed-ui": {
+      "count": 10
+    }
+  },
+  "apps/playground/src/ui/runtime.tsx": {
+    "vibespa/constructed-ui": {
+      "count": 1
+    }
+  }
+}

@@ -1,6 +1,9 @@
 import noPrivateImports from './rules/no-private-imports.js';
 import uiBoundary from './rules/ui-boundary.js';
 import inertDefinition from './rules/inert-definition.js';
+import constructedUi from './rules/constructed-ui.js';
+
+export { CONSTRUCTED_JSX } from './rules/constructed-ui.js';
 
 const plugin = {
   meta: { name: '@vibespa/eslint-plugin', version: '0.1.0' },
@@ -8,6 +11,7 @@ const plugin = {
     'no-private-imports': noPrivateImports,
     'ui-boundary': uiBoundary,
     'inert-definition': inertDefinition,
+    'constructed-ui': constructedUi,
   },
 };
 
@@ -26,8 +30,28 @@ export function createArchitectureConfig(options = {}) {
       'vibespa/no-private-imports': ['error', common],
       'vibespa/ui-boundary': ['error', { ...common, ...supplied({ domainRoots, uiRoots, contractRoots, uiAdapters, allowedUiImports, forbiddenUiImports }) }],
       'vibespa/inert-definition': ['error', { ...common, ...supplied({ declarationFactories, definitionImports }) }],
+      'vibespa/constructed-ui': 'error',
     },
   }];
+}
+
+/**
+ * Why each of `files` escapes the constructed-UI lock: ignored by ESLint, the
+ * rule switched off or replaced, or inline comments able to disable it. An
+ * application runs this over its UI files so that switching the lock off fails.
+ */
+export async function constructedUiLockProblems(eslint, files) {
+  const problems = [];
+  for (const file of files) {
+    const config = await eslint.isPathIgnored(file) ? undefined : await eslint.calculateConfigForFile(file);
+    const setting = config?.rules?.['vibespa/constructed-ui'];
+    const severity = Array.isArray(setting) ? setting[0] : setting;
+    if (!config) problems.push(`${file}: ignored by ESLint`);
+    else if (severity !== 2 && severity !== 'error') problems.push(`${file}: vibespa/constructed-ui is not an error`);
+    else if (config.plugins?.vibespa?.rules?.['constructed-ui'] !== constructedUi) problems.push(`${file}: vibespa/constructed-ui is not this plugin's rule`);
+    else if (config.linterOptions?.noInlineConfig !== true) problems.push(`${file}: inline comments can disable rules (set linterOptions.noInlineConfig)`);
+  }
+  return problems;
 }
 
 // Authoring policy, not a claim that every raw call is unowned: modules create

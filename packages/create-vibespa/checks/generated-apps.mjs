@@ -41,7 +41,7 @@ async function listFiles(root, path = '') {
 /** Application code, its configuration and pinned archives; no framework sources, tests or build scripts. */
 async function checkContents(app, label) {
   const files = await listFiles(app);
-  const configuration = new Set(['.gitignore', 'AGENTS.md', 'CLAUDE.md', 'LICENSE', 'eslint.config.js', 'index.html',
+  const configuration = new Set(['.gitignore', 'AGENTS.md', 'CLAUDE.md', 'LICENSE', 'eslint.config.js', 'eslint-suppressions.json', 'index.html',
     'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'tsconfig.json', 'vite.config.ts', 'vitest.config.ts',
     'test-support/solid-diagnostics.ts']);
   for (const file of files) {

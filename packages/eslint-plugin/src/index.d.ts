@@ -33,5 +33,11 @@ export interface ApplicationModulePolicyOptions {
 
 /** Managed Solid helpers and type-aware promise handling for application modules. */
 export function createApplicationModulePolicy(options: ApplicationModulePolicyOptions): Linter.Config[];
+
+/** The JSX import source whose tag list is empty: set it as tsconfig `jsxImportSource`. */
+export const CONSTRUCTED_JSX: '@vibespa/eslint-plugin/jsx';
+
+/** Why each of `files` escapes the constructed-UI lock; empty when every file is locked. */
+export function constructedUiLockProblems(eslint: ESLint, files: string[]): Promise<string[]>;
 declare const plugin: ESLint.Plugin;
 export default plugin;
